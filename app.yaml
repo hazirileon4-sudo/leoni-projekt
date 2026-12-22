@@ -1,0 +1,7 @@
+kind: wasmer.io/App.v0
+name: leon-flask
+package: .
+
+capabilities:
+  database:
+    engine: mysql

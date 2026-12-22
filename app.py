@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for
 import mysql.connector
 
@@ -8,12 +9,13 @@ app = Flask(__name__)
 
 def get_db():
     return mysql.connector.connect(
-        host = "localhost",
-        user = "root",
-        password ="",
-        database="leon-flask"
+        host=os.environ.get("DB_HOST", "localhost"),
+        port=int(os.environ.get("DB_PORT", 3306)),
+        user=os.environ.get("DB_USERNAME", "root"),
+        password=os.environ.get("DB_PASSWORD", ""),
+        database=os.environ.get("DB_NAME", "leon-flask"),
+        ssl_disabled=False
     )
-
 
 #Home - Register form
 
@@ -90,4 +92,8 @@ def delete_user(products_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
