@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Market - Shto Produkt</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f4;
+            color: #26352b;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #176b3a;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #b8f28b;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b8f28b;
+        }
+
+        /* MAIN */
+
+        .main-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+        }
+
+        /* IMAGE SIDE */
+
+        .image-section {
+            min-height: 600px;
+            background:
+                linear-gradient(rgba(15, 75, 39, .35), rgba(15, 75, 39, .65)),
+                url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000')
+                center/cover;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+            color: white;
+        }
+
+        .image-section h2 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .image-section p {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* FORM SIDE */
+
+        .form-section {
+            padding: 45px 40px;
+        }
+
+        .form-section h1 {
+            color: #176b3a;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #77847a;
+            font-size: 14px;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334d3b;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #d5e2d7;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+            background: #f8faf8;
+            transition: .3s;
+        }
+
+        .form-group input:focus {
+            border-color: #219653;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(33,150,83,.12);
+        }
+
+        .form-group input::placeholder {
+            color: #a0aaa2;
+        }
+
+        /* BUTTON */
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #176b3a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+            margin-top: 5px;
+        }
+
+        .submit-btn:hover {
+            background: #104d2a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(23,107,58,.2);
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            padding: 13px;
+            border: 1px solid #176b3a;
+            border-radius: 8px;
+            color: #176b3a;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .back-btn:hover {
+            background: #eaf6eb;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #124d2b;
+            text-align: center;
+            padding: 25px;
+            color: white;
+        }
+
+        footer p {
+            color: #d1e8d7;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .image-section {
+                min-height: 280px;
+                padding: 25px;
+            }
+
+            .image-section h2 {
+                font-size: 27px;
+            }
+
+            .form-section {
+                padding: 35px 25px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .main-container {
+                width: 92%;
+                margin: 25px auto;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            FRESH<span>MARKET</span>
+        </div>
+
+        <nav>
+            <a href="{{url_for('home')}}">Kryefaqja</a>
+            <a href="{{url_for('users')}}">Produktet</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-container">
+
+        <!-- IMAGE -->
+
+        <div class="image-section">
+
+            <div>
+                <h2>Produkte të freskëta çdo ditë!</h2>
+
+                <p>
+                    Shtoni produktet tuaja në Fresh Market.
+                    Menaxhoni kategoritë, çmimet dhe sasinë
+                    e produkteve në mënyrë të thjeshtë.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <div class="form-section">
+
+            <h1>Regjistro Produktin</h1>
+
+            <p class="subtitle">
+                Plotësoni informacionet e produktit
+                për ta shtuar në listën e marketit.
+            </p>
+
+            <form action="{{ url_for('save')}}" method="POST">
+
+                <div class="form-group">
+                    <label>Emri i produktit</label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Shembull: Mollë"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Kategoria</label>
+
+                    <input
+                        type="text"
+                        name="category"
+                        placeholder="Shembull: Fruta"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Çmimi (€)</label>
+
+                    <input
+                        type="text"
+                        name="price"
+                        placeholder="Shembull: 2.50"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Sasia në stok</label>
+
+                    <input
+                        type="text"
+                        name="quanity"
+                        placeholder="Shembull: 50"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    + Ruaj Produktin
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('users')}}" class="back-btn">
+                ← Shiko Produktet
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>FRESH MARKET</h3>
+
+        <p>
+            © 2026 Fresh Market. Të gjitha të drejtat e rezervuara.
+        </p>
+
+        <p>
+            Freski dhe cilësi çdo ditë!
+        </p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Market - Produktet</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f8f4;
+            color: #26352b;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: #176b3a;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #b8f28b;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b8f28b;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            margin: 30px auto;
+            width: 86%;
+            min-height: 300px;
+            border-radius: 18px;
+            background:
+                linear-gradient(90deg, rgba(13,65,36,.92), rgba(13,65,36,.35)),
+                url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400')
+                center/cover;
+            display: flex;
+            align-items: center;
+            padding: 50px;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 500px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #b8f28b;
+            color: #176b3a;
+            padding: 13px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            width: 86%;
+            margin: 45px auto;
+        }
+
+        .section-title {
+            font-size: 26px;
+            color: #176b3a;
+            margin-bottom: 25px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+            transition: 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.1);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+        }
+
+        .category-card h3 {
+            padding: 15px;
+            color: #176b3a;
+        }
+
+        /* PRODUCTS */
+
+        .products-section {
+            width: 86%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .products-header h2 {
+            color: #176b3a;
+            font-size: 27px;
+        }
+
+        .add-btn {
+            background: #176b3a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #104d2a;
+            transform: translateY(-2px);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th {
+            background: #176b3a;
+            color: white;
+            padding: 17px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #e5eee7;
+            color: #46534a;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f5faf5;
+        }
+
+        tbody tr:hover {
+            background: #eaf6eb;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #176b3a;
+        }
+
+        .price {
+            color: #188348;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #124d2b;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            color: #d1e8d7;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 30px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .hero {
+                width: 92%;
+                min-height: 270px;
+                padding: 25px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .categories,
+            .products-section {
+                width: 92%;
+            }
+
+            .products-section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="logo">
+            FRESH<span>MARKET</span>
+        </div>
+
+        <nav>
+            <a href="{{url_for('home')}}">Kryefaqja</a>
+            <a href="#kategorite">Kategoritë</a>
+            <a href="#produktet">Produktet</a>
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Mirë se vini në Fresh Market!</h1>
+
+            <p>
+                Freski, cilësi dhe produkte të përzgjedhura
+                çdo ditë për ju dhe familjen tuaj.
+            </p>
+
+            <a href="#produktet" class="hero-btn">
+                Shiko produktet
+            </a>
+        </div>
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section class="categories" id="kategorite">
+
+        <h2 class="section-title">Kategoritë tona</h2>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500"
+                     alt="Perime">
+                <h3>Perime</h3>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=500"
+                     alt="Fruta">
+                <h3>Fruta</h3>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=500"
+                     alt="Mish">
+                <h3>Mish</h3>
+            </div>
+
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500"
+                     alt="Produkte ushqimore">
+                <h3>Produkte të tjera</h3>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PRODUCT TABLE -->
+
+    <section class="products-section" id="produktet">
+
+        <div class="products-header">
+            <h2>Lista e produkteve</h2>
+
+            <a href="{{url_for('home')}}" class="add-btn">
+                + Shto produkt
+            </a>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Emri</th>
+                        <th>Kategoria</th>
+                        <th>Çmimi</th>
+                        <th>Sasia</th>
+                        <th>Veprime</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+                        <td>{{ user.id }}</td>
+
+                        <td class="product-name">
+                            {{ user.name }}
+                        </td>
+
+                        <td>{{ user.category }}</td>
+
+                        <td class="price">
+                            {{ user.price }} €
+                        </td>
+
+                        <td>{{ user.quanity }}</td>
+
+                        <td>
+                            <form
+                                action="{{url_for('delete_user', products_id = user.id)}}"
+                                method="POST"
+                                onsubmit="return confirm('A deshironi ta fshini kete perdorues?')"
+                            >
+
+                                <button type="submit" class="delete-btn">
+                                    Fshi
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>FRESH MARKET</h3>
+
+        <p>
+            © 2026 Fresh Market. Të gjitha të drejtat e rezervuara.
+        </p>
+
+        <p>
+            Freski dhe cilësi çdo ditë!
+        </p>
+    </footer>
+
+</body>
+</html>
